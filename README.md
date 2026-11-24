@@ -7,6 +7,7 @@ Individual Requirement: Alien Formation Movement
 Goal:
 Develop an alien formation that moves horizontally across the game window, reverses direction at the screen boundaries and moves down when changing direction.
 
+24th November 2026:
 Implementation:
 - Created a formation of 15 aliens arranged in 3 rows and 5 columns.
 - Used nested for loops to create the formation.
