@@ -1,5 +1,7 @@
-import pygame 
+import pygame
+import random
 from aliens import AlienFormation
+from player_bullet import PlayerBullet
 pygame.init()
 clock = pygame.time.Clock()
 
@@ -11,7 +13,10 @@ speed = 4
 formation = AlienFormation()
 
 bullets = []
-last_shot_time = 0
+player_bullets = []
+last_player_shot = 0
+player_shot_delay = 400
+next_shot_time = pygame.time.get_ticks() + random.randint(800, 3000)
 
 running = True
 while running: 
@@ -26,7 +31,15 @@ while running:
         
     if keys[pygame.K_RIGHT]:
         x += speed
-        
+
+    if keys[pygame.K_SPACE]:
+        current_time = pygame.time.get_ticks()
+        if current_time - last_player_shot >= player_shot_delay:
+            if len(player_bullets) < 3:
+                bullet = PlayerBullet(x, y - 20)
+                player_bullets.append(bullet)
+            last_player_shot = current_time
+
     if x < 75:
         x = 75
     if x > 425:
@@ -37,17 +50,22 @@ while running:
     for bullet in bullets:
         bullet.move()
 
+    for bullet in player_bullets:
+        bullet.move()
+
+    player_bullets = [bullet for bullet in player_bullets if not bullet.is_off_screen()]
+
     bullets = [bullet for bullet in bullets if not bullet.is_off_screen(500)]
     
     current_time = pygame.time.get_ticks()
 
-    if current_time - last_shot_time > 1500:
+    if current_time >= next_shot_time:
         bullet = formation.shoot()
 
         if bullet is not None:
             bullets.append(bullet)
 
-        last_shot_time = current_time
+        next_shot_time = current_time + random.randint(800, 3000)
 
     screen.fill([0,0,0]) # black background
     formation.draw(screen)
@@ -55,7 +73,10 @@ while running:
     for bullet in bullets:
         bullet.draw(screen)
 
-    pygame.draw.circle(screen,(0,255,0), (x,y), 75) ## (0, 255, 0) = green
+    for bullet in player_bullets:
+        bullet.draw(screen)
+
+    pygame.draw.circle(screen,(0,255,0), (x,y), 20) ## (0, 255, 0) = green
     
     pygame.display.flip()
     clock.tick(60)

@@ -66,4 +66,20 @@ Next Development Goals:
 - Increase alien movement speed as their number decrease.
 - Improve and test alien behaviour.
 
+Player Bullets (Testing support)
+- Created a separate PlayerBullet class to test later the alien destruction.
+- Player bullets are travelling upwards.
+- Added a firing cooldown to control the rate of shooting.
+- Limited the number of player bullets on the screen.
+- Bullets are removed when they leave the screen.
+
+Development Progress:
+The alien formation, movement, three alien types and random shooting have been implemented and tested.
+Player bullet functionality has also been added to support testing of alien destruction and collision detection.
+
+Upcoming Development:
+- Implement collision detection between player bullets and aliens.
+- Remove aliens when they're succesfully hit.
+- Increase alien movement speed as the number of alien decreases.
+
 
