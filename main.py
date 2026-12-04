@@ -1,16 +1,17 @@
 import pygame 
+from aliens import AlienFormation
 pygame.init()
+clock = pygame.time.Clock()
 
 screen = pygame.display.set_mode([500,500])
 x = 250
 y = 425
-speed = 0.3
+speed = 4
 
-invaders = []
-for row in range(3):
-    for col in range(5):
-        invader = pygame.Rect(60 + col * 80, 50 + row * 55, 30, 20)
-        invaders.append(invader)
+formation = AlienFormation()
+
+bullets = []
+last_shot_time = 0
 
 running = True
 while running: 
@@ -30,15 +31,34 @@ while running:
         x = 75
     if x > 425:
         x = 425
-
-        
-    screen.fill([0,0,0]) # black background
-    for invader in invaders:
-        pygame.draw.rect(screen, (255,0,0), invader)
     
+    formation.update(500)
+
+    for bullet in bullets:
+        bullet.move()
+
+    bullets = [bullet for bullet in bullets if not bullet.is_off_screen(500)]
+    
+    current_time = pygame.time.get_ticks()
+
+    if current_time - last_shot_time > 1500:
+        bullet = formation.shoot()
+
+        if bullet is not None:
+            bullets.append(bullet)
+
+        last_shot_time = current_time
+
+    screen.fill([0,0,0]) # black background
+    formation.draw(screen)
+
+    for bullet in bullets:
+        bullet.draw(screen)
+
     pygame.draw.circle(screen,(0,255,0), (x,y), 75) ## (0, 255, 0) = green
     
     pygame.display.flip()
+    clock.tick(60)
 
 
 pygame.quit()

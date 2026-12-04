@@ -1,57 +1,84 @@
-import pygame
+import pygame 
+from alien_bullet import AlienBullet
 
-pygame.init()
+class Alien:
+    def __init__(self, x, y):
+        self.rect = pygame.Rect(x, y, 30, 25)
 
-screen = pygame.display.set_mode((600,500))
-pygame.display.set_caption("Space Invaders - Aliens")
+    def draw(self, screen):
+        pygame.draw.rect(screen, (0, 255, 0), self.rect)
 
-aliens = []
+    def move(self,speed):
+        self.rect.x += speed 
 
-for row in range(3):
-    for col in range(5):
-        alien = pygame.Rect(60 + col * 100, 50 + row * 60, 30, 25)
-        aliens.append(alien)
+class AlienFormation:
+    def __init__(self):
+        self.aliens = []
 
-direction = 1
-speed = 1
+        for row in range(3):
+            for col in range(5):
+                alien = Alien(60 + col * 100, 50 + row * 60)
+                self.aliens.append(alien)
 
-running = True
+        self.direction = 1
+        self.speed = 1
 
-while running:
-    for event in pygame.event.get():
-        if event.type == pygame.QUIT:
-            running = False
+    def move(self, speed):
+        for alien in self.aliens:
+            alien.move(speed)
 
-    # Move all aliens
-    for alien in aliens:
-        alien.x += direction * speed
+    def check_boundaries(self, screen_width):
+        for alien in self.aliens:
+            if alien.rect.right >= screen_width:
+                return True
+            
+            if alien.rect.left <= 0:
+                return True
 
-    # Check if the formation reaches the screen edge
-    if direction == 1 and any(alien.right >= 600 for alien in aliens):
-        direction = -1
+        return False
 
-        for alien in aliens:
-            alien.y += 20
+    def move_down(self, distance):
+        for alien in self.aliens:
+            alien.rect.y += distance
 
-    elif direction == -1 and any(alien.left <= 0 for alien in aliens):
-        direction = 1
+    def update(self, screen_width):
+        self.move(self.speed * self.direction)
 
-        for alien in aliens:
-            alien.y += 20
+        if self.check_boundaries(screen_width):
+            self.direction *= -1
+            self.move_down(20)
 
-    if any(alien.bottom >= 500 for alien in aliens):
-        running = False
+    def draw(self, screen):
+        for alien in self.aliens:
+            alien.draw(screen)
 
-    # Draw everything
-    screen.fill((0,0,0))
+    def get_random_alien(self):
+        import random
 
-    for alien in aliens:
-        pygame.draw.rect(screen, (0,255,0), alien)
+        if self.aliens:
+            return random.choice(self.aliens)
 
-    pygame.time.delay(15)
+        return None
 
-    pygame.display.flip()
+    def shoot(self):
+        alien = self.get_random_alien()
 
-pygame.quit()
+        if alien is not None:
+            x = alien.rect.centerx
+            y = alien.rect.bottom
+
+            return AlienBullet(x, y)
+
+        return None
+    
+
+    
+            
+
+    
+
+
+
+
 
     
