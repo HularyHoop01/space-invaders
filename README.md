@@ -82,4 +82,21 @@ Upcoming Development:
 - Remove aliens when they're succesfully hit.
 - Increase alien movement speed as the number of alien decreases.
 
+Features Implemented:
+- Implemented collision detection between player bullets and aliens.
+- Aliens are removed when succesfully hit by player bullets.
+- Added a game over condition when aliens reach the bottom of the screen.
+- Added a victory condition when all aliens are destroyed.
+
+Testing so far:
+The following features have been tested:
+- Alien formation and movement.
+- Alien direction changes and downward movement.
+- Random alien shooting.
+- Player shooting.
+- Bullet movement and removal when off-screen.
+- Collision detection and alien destruction.
+- Increasing alien speed as aliens are destroyed.
+- Game-over condition when aliens reach the bottom.
+- Player and alien interaction.
 

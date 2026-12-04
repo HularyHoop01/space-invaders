@@ -7,7 +7,7 @@ clock = pygame.time.Clock()
 
 screen = pygame.display.set_mode([500,500])
 x = 250
-y = 425
+y = 470
 speed = 4
 
 formation = AlienFormation()
@@ -47,6 +47,10 @@ while running:
     
     formation.update(500)
 
+    if formation.reached_bottom(500):
+        print("GAME OVER!")
+        running = False
+
     for bullet in bullets:
         bullet.move()
 
@@ -56,6 +60,17 @@ while running:
     player_bullets = [bullet for bullet in player_bullets if not bullet.is_off_screen()]
 
     bullets = [bullet for bullet in bullets if not bullet.is_off_screen(500)]
+
+    for player_bullet in player_bullets[:]:
+        for alien in formation.aliens[:]:
+            if player_bullet.rect.colliderect(alien.rect):
+                player_bullets.remove(player_bullet)
+                formation.remove_alien(alien)
+                break
+
+    if len(formation.aliens) == 0:
+        print("YOU WIN!")
+        running = False 
     
     current_time = pygame.time.get_ticks()
 

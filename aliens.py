@@ -41,10 +41,18 @@ class AlienFormation:
 
     def check_boundaries(self, screen_width):
         for alien in self.aliens:
-            if alien.rect.right >= screen_width:
+
+            if self.direction == 1 and alien.rect.right >= screen_width:
                 return True
-            
-            if alien.rect.left <= 0:
+
+            if self.direction == -1 and alien.rect.left <= 0:
+                return True
+
+        return False
+
+    def reached_bottom(self, screen_height):
+        for alien in self.aliens:
+            if alien.rect.bottom >= screen_height:
                 return True
 
         return False
