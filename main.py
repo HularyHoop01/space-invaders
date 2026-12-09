@@ -2,6 +2,7 @@ import pygame
 import random
 from aliens import AlienFormation
 from player_bullet import PlayerBullet
+from barrier import Barrier
 pygame.init()
 clock = pygame.time.Clock()
 
@@ -16,7 +17,8 @@ bullets = []
 player_bullets = []
 last_player_shot = 0
 player_shot_delay = 400
-next_shot_time = pygame.time.get_ticks() + random.randint(800, 3000)
+next_shot_time = pygame.time.get_ticks() + random.randint(800, 3000) #Adding a random delay for the bullets shootings
+barriers = [Barrier(40, 380), Barrier(160, 380), Barrier(280, 380), Barrier(400, 380)]
 
 running = True
 while running: 
@@ -61,6 +63,12 @@ while running:
 
     bullets = [bullet for bullet in bullets if not bullet.is_off_screen(500)]
 
+    for bullet in bullets[:]:
+        for barrier in barriers:
+            if barrier.hit_by(bullet.rect):
+                bullets.remove(bullet)
+                break
+
     for player_bullet in player_bullets[:]:
         for alien in formation.aliens[:]:
             if player_bullet.rect.colliderect(alien.rect):
@@ -90,6 +98,10 @@ while running:
 
     for bullet in player_bullets:
         bullet.draw(screen)
+
+    for barrier in barriers:
+        if barrier.alive:
+            pygame.draw.rect(screen, (0, 255, 0), barrier.rect)
 
     pygame.draw.circle(screen,(0,255,0), (x,y), 20) ## (0, 255, 0) = green
     

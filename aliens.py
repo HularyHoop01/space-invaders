@@ -1,34 +1,49 @@
 import pygame 
 from alien_bullet import AlienBullet
 
+crab_image = pygame.image.load("assets/crab1.png")
+crab_image = pygame.transform.scale(crab_image, (crab_image.get_width() * 2, crab_image.get_height() * 2))
+octopus_image = pygame.image.load("assets/octopus1.png")
+octopus_image = pygame.transform.scale(octopus_image, (octopus_image.get_width() * 2, octopus_image.get_height() * 2))
+squid_image = pygame.image.load("assets/squid1.png")
+squid_image = pygame.transform.scale(squid_image, (squid_image.get_width() * 2, squid_image.get_height() * 2))
+
 class Alien:
     def __init__(self, x, y, alien_type):
-        self.rect = pygame.Rect(x, y, 30, 25)
         self.alien_type = alien_type
 
-    def draw(self, screen):
-
-        if self.alien_type == 1:
-            colour = (0, 255, 0) 
-
-        elif self.alien_type == 2:
-            colour = (255, 255, 0) 
-
+        if alien_type == 1:
+            self.image = squid_image
+        elif alien_type == 2:
+            self.image = crab_image
         else:
-            colour = (255, 0, 255) 
+            self.image = octopus_image
 
-        pygame.draw.rect(screen, colour, self.rect)
+        self.rect = self.image.get_rect(topleft=(x, y))
+        self.x = float(x)
+
+    def draw(self, screen):
+        screen.blit(self.image, self.rect)
 
     def move(self,speed):
-        self.rect.x += speed 
+        self.x += speed
+        self.rect.x = round(self.x)
 
 class AlienFormation:
     def __init__(self):
         self.aliens = []
 
-        for row in range(3):
-            for col in range(5):
-                alien = Alien(60 + col * 100, 50 + row * 60, row + 1)
+        for row in range(5):
+            for col in range(7):
+
+                if row == 0:
+                    alien_type = 2
+                elif row == 1 or row == 2:
+                    alien_type = 3
+                else:
+                    alien_type = 1
+
+                alien = Alien(25 + col * 65, 40 + row * 55, alien_type)
                 self.aliens.append(alien)
 
         self.direction = 1
@@ -63,7 +78,7 @@ class AlienFormation:
 
     def update_speed(self):
             destroyed = self.total_aliens - len(self.aliens)
-            self.speed = 1 + destroyed * 0.2
+            self.speed = 1 + destroyed * 0.1
 
     def update(self, screen_width):
         self.update_speed()
@@ -71,12 +86,12 @@ class AlienFormation:
 
         if self.check_boundaries(screen_width):
             self.direction *= -1
-            self.move_down(20)
+            self.move_down(6)
 
     def draw(self, screen):
         for alien in self.aliens:
             alien.draw(screen)
-
+        
     def get_random_alien(self):
         import random
 
