@@ -86,7 +86,7 @@ class AlienFormation:
 
         if self.check_boundaries(screen_width):
             self.direction *= -1
-            self.move_down(6)
+            self.move_down(5)
 
     def draw(self, screen):
         for alien in self.aliens:

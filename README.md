@@ -9,7 +9,7 @@ Develop an alien formation that moves horizontally across the game window, rever
 
 Implementation:
 - Created a formation of 15 aliens arranged in 3 rows and 5 columns.
-- Used nested for loops to create the formation.
+- Used nested 'for' loops to create the formation.
 - Used Pygame rectangles to represent the aliens.
 - Stored the aliens in a Python list.
 - Implemented horizontal movement in shared direction.
@@ -90,7 +90,7 @@ Features Implemented:
 
 Testing so far:
 The following features have been tested:
-- Alien formation and movement.
+- Alien formation and movement, the number of aliens has increased to 35 in total (5 rows & 7 columns)
 - Alien direction changes and downward movement.
 - Random alien shooting.
 - Player shooting.
@@ -99,6 +99,7 @@ The following features have been tested:
 - Increasing alien speed as aliens are destroyed.
 - Game-over condition when aliens reach the bottom.
 - Player and alien interaction.
+- Implemented the barrier class from my classmate into main.py.
 
 
 
